@@ -1,72 +1,78 @@
 .panel {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-panel);
-  box-shadow: var(--shadow-md);
-  padding: 16px;
+  border-right: 1px solid #ececec;
+  padding: 0 18px 0 0;
   display: grid;
-  gap: 16px;
+  gap: 0;
   position: sticky;
-  top: 84px;
+  top: 138px;
 }
 
-.title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 1rem;
+.toggleRow {
+  padding: 14px 0;
+  border-bottom: 1px solid #efefef;
 }
 
-.controls {
-  display: grid;
-  gap: 12px;
-}
-
-.group {
-  display: grid;
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  font-weight: 700;
 }
 
-.label {
-  font-size: 0.82rem;
+.checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: #171717;
+}
+
+.facetRow {
+  border-bottom: 1px solid #efefef;
+  padding: 13px 0;
+}
+
+.facetTitle {
+  margin: 0;
+  font-size: 0.76rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-subtle);
+  letter-spacing: 0.04em;
+  font-weight: 700;
 }
 
 .select {
+  margin-top: 8px;
   width: 100%;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  background: #fff;
-  min-height: 40px;
-  padding: 0 10px;
-  font-size: 0.9rem;
+  border: 0;
+  background: transparent;
+  color: #6d6d6d;
+  min-height: 28px;
+  padding: 0;
+  font-size: 0.87rem;
 }
 
-.actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+.facetBottom {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.btn {
-  border-radius: var(--radius-sm);
-  min-height: 40px;
-  border: 1px solid var(--color-border);
-  font-weight: 700;
-  font-size: 0.88rem;
-  cursor: pointer;
-  background: #fff;
+.value {
+  color: #6d6d6d;
+  font-size: 0.87rem;
 }
 
-.primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-accent-contrast);
+.arrow {
+  font-size: 0.72rem;
+  color: #7e7e7e;
 }
 
 @media (max-width: 900px) {
   .panel {
     position: static;
+    border-right: 0;
+    border-bottom: 1px solid #ececec;
+    padding: 0 0 4px;
   }
 }

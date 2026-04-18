@@ -2,21 +2,21 @@
   --font-heading: "Space Grotesk", "Segoe UI", sans-serif;
   --font-body: "Manrope", "Segoe UI", sans-serif;
 
-  --color-bg-0: #f6f2ea;
-  --color-bg-1: #fbfaf7;
-  --color-gradient-a: rgba(199, 161, 91, 0.24);
-  --color-gradient-b: rgba(43, 101, 93, 0.14);
+  --color-bg-0: #ffffff;
+  --color-bg-1: #ffffff;
+  --color-gradient-a: rgba(255, 255, 255, 0);
+  --color-gradient-b: rgba(255, 255, 255, 0);
 
-  --color-text: #111111;
-  --color-subtle: #5d5c58;
-  --color-border: #d8d3c8;
-  --color-panel: rgba(255, 255, 255, 0.88);
-  --color-accent: #234e45;
-  --color-accent-contrast: #f4f3ee;
-  --color-tag: #ede7d8;
+  --color-text: #1a1a1a;
+  --color-subtle: #6f6f6f;
+  --color-border: #e9e9e9;
+  --color-panel: #ffffff;
+  --color-accent: #111111;
+  --color-accent-contrast: #ffffff;
+  --color-tag: #f2f2f2;
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-md: 0 18px 38px rgba(23, 22, 20, 0.08);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --shadow-md: 0 8px 16px rgba(20, 20, 20, 0.06);
 }

@@ -1,6 +1,8 @@
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { FiltersSidebar } from "@/components/FiltersSidebar";
 import { ProductGrid } from "@/components/ProductGrid";
+import { SortDropdown } from "@/components/SortDropdown";
 import { applyProductQuery, getCategories, getProducts, type SortOption } from "@/utils/product";
 import { buildProductListSchema, safeJsonLd } from "@/utils/seo";
 
@@ -50,32 +52,35 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <Header />
       <main>
         <section className={styles.hero} aria-labelledby="plp-title">
-          <p className={styles.kicker}>Seasonal Curations</p>
           <h1 id="plp-title" className={styles.title}>
-            Discover Products Worth Keeping
+            Discover our products
           </h1>
           <p className={styles.subtitle}>
-            Engineered for speed and relevance, this listing is server-rendered for SEO while
-            preserving a fast, responsive shopping experience.
+            Lorem ipsum dolor sit amet consectetur. Amet est posuere rhoncus scelerisque. Dolor
+            integer scelerisque nibh amet mi ut elementum dolor.
           </p>
+        </section>
+
+        <section className={styles.toolbar} aria-label="Product list actions">
+          <div className={styles.toolbarLeft}>
+            <p className={styles.count} aria-live="polite">
+              {products.length} items
+            </p>
+            <a href="#filters" className={styles.hideFilter}>
+              Hide filter
+            </a>
+          </div>
+
+          <SortDropdown selectedSort={selectedSort} />
         </section>
 
         <section className={styles.layout}>
           <div className={styles.sidebar}>
-            <FiltersSidebar
-              categories={categories}
-              selectedCategory={selectedCategory}
-              selectedSort={selectedSort}
-            />
+            <FiltersSidebar categories={categories} selectedCategory={selectedCategory} />
           </div>
 
           <div className={styles.content} id="products">
-            <div className={styles.toolbar}>
-              <h2 className={styles.heading}>Product Results</h2>
-              <p className={styles.count} aria-live="polite">
-                {products.length} items found
-              </p>
-            </div>
+            <h2 className="visuallyHidden">Product Results</h2>
 
             {products.length > 0 ? (
               <ProductGrid products={products} />
@@ -84,17 +89,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             )}
           </div>
         </section>
-
-        <section id="about" className={styles.about} aria-labelledby="about-title">
-          <h2 id="about-title" className={styles.heading}>
-            Curated for Everyday Performance
-          </h2>
-          <p className={styles.aboutText}>
-            This catalog is rendered on the server for search visibility and speed, then enhanced
-            with lightweight client-side controls for filtering and sorting.
-          </p>
-        </section>
       </main>
+
+      <Footer />
 
       <script
         type="application/ld+json"

@@ -14,10 +14,7 @@ body {
   min-height: 100vh;
   font-family: var(--font-body);
   color: var(--color-text);
-  background:
-    radial-gradient(circle at 15% -20%, var(--color-gradient-a), transparent 35%),
-    radial-gradient(circle at 85% 120%, var(--color-gradient-b), transparent 30%),
-    linear-gradient(150deg, var(--color-bg-0), var(--color-bg-1));
+  background: #ffffff;
   line-height: 1.4;
 }
 

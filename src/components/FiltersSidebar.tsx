@@ -4,25 +4,25 @@ import { useMemo, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import styles from "@/components/FiltersSidebar.module.css";
-import type { SortOption } from "@/utils/product";
 
 type FiltersSidebarProps = {
   categories: string[];
   selectedCategory: string;
-  selectedSort: SortOption;
 };
 
-const sortOptions: Array<{ value: SortOption; label: string }> = [
-  { value: "featured", label: "Featured" },
-  { value: "price-asc", label: "Price: Low to High" },
-  { value: "price-desc", label: "Price: High to Low" },
-  { value: "rating-desc", label: "Top Rated" }
+const staticFacets = [
+  "Occasion",
+  "Work",
+  "Fabric",
+  "Segment",
+  "Suitable for",
+  "Raw materials",
+  "Pattern"
 ];
 
 export function FiltersSidebar({
   categories,
-  selectedCategory,
-  selectedSort
+  selectedCategory
 }: FiltersSidebarProps) {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
@@ -30,11 +30,10 @@ export function FiltersSidebar({
   const searchParams = useSearchParams();
 
   const [category, setCategory] = useState(selectedCategory);
-  const [sort, setSort] = useState<SortOption>(selectedSort);
 
   const categoryOptions = useMemo(() => ["all", ...categories], [categories]);
 
-  function applyFilters(nextCategory: string, nextSort: SortOption) {
+  function applyCategory(nextCategory: string) {
     const params = new URLSearchParams(searchParams.toString());
 
     if (nextCategory === "all") {
@@ -43,86 +42,54 @@ export function FiltersSidebar({
       params.set("category", nextCategory);
     }
 
-    if (nextSort === "featured") {
-      params.delete("sort");
-    } else {
-      params.set("sort", nextSort);
-    }
-
     startTransition(() => {
       router.replace(`${pathname}?${params.toString()}`, { scroll: false });
     });
   }
 
-  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    applyFilters(category, sort);
-  }
-
-  function onReset() {
-    setCategory("all");
-    setSort("featured");
-    applyFilters("all", "featured");
-  }
-
   return (
     <aside id="filters" className={styles.panel} aria-label="Product filters">
-      <h2 className={styles.title}>Refine Products</h2>
-      <form className={styles.controls} onSubmit={onSubmit}>
-        <div className={styles.group}>
-          <label htmlFor="category" className={styles.label}>
-            Category
-          </label>
-          <select
-            id="category"
-            name="category"
-            className={styles.select}
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-            aria-label="Filter by category"
-          >
-            {categoryOptions.map((option) => (
-              <option key={option} value={option}>
-                {option === "all" ? "All Categories" : option}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div className={styles.toggleRow}>
+        <label className={styles.checkboxLabel} htmlFor="customizable">
+          <input id="customizable" type="checkbox" className={styles.checkbox} />
+          <span>Customizable</span>
+        </label>
+      </div>
 
-        <div className={styles.group}>
-          <label htmlFor="sort" className={styles.label}>
-            Sort
-          </label>
-          <select
-            id="sort"
-            name="sort"
-            className={styles.select}
-            value={sort}
-            onChange={(event) => setSort(event.target.value as SortOption)}
-            aria-label="Sort product listing"
-          >
-            {sortOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div className={styles.facetRow}>
+        <p className={styles.facetTitle}>Ideal for</p>
+        <select
+          id="category"
+          name="category"
+          className={styles.select}
+          value={category}
+          onChange={(event) => {
+            const nextValue = event.target.value;
+            setCategory(nextValue);
+            applyCategory(nextValue);
+          }}
+          aria-label="Filter by category"
+          disabled={isPending}
+        >
+          {categoryOptions.map((option) => (
+            <option key={option} value={option}>
+              {option === "all" ? "All" : option}
+            </option>
+          ))}
+        </select>
+      </div>
 
-        <div className={styles.actions}>
-          <button type="button" className={styles.btn} onClick={onReset}>
-            Reset
-          </button>
-          <button
-            type="submit"
-            className={`${styles.btn} ${styles.primary}`}
-            disabled={isPending}
-            aria-label="Apply product filters"
-          >
-            {isPending ? "Applying" : "Apply"}
-          </button>
+      {staticFacets.map((facet) => (
+        <div key={facet} className={styles.facetRow}>
+          <p className={styles.facetTitle}>{facet}</p>
+          <div className={styles.facetBottom}>
+            <span className={styles.value}>All</span>
+            <span className={styles.arrow} aria-hidden="true">
+              v
+            </span>
+          </div>
         </div>
-      </form>
+      ))}
     </aside>
   );
 }
