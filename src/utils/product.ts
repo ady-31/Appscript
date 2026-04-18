@@ -1,3 +1,5 @@
+import { fallbackProducts } from "@/data/fallback-products";
+
 export type ProductApiModel = {
   id: number;
   title: string;
@@ -32,6 +34,7 @@ export type ProductQuery = {
 };
 
 const PRODUCT_ENDPOINT = "https://fakestoreapi.com/products";
+const REQUEST_TIMEOUT_MS = 8000;
 
 function toSlug(value: string): string {
   return value
@@ -71,18 +74,30 @@ function sortProducts(items: Product[], sort: SortOption): Product[] {
 }
 
 export async function getProducts(query: ProductQuery = {}): Promise<Product[]> {
-  const response = await fetch(PRODUCT_ENDPOINT, {
-    cache: "no-store"
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-  if (!response.ok) {
-    throw new Error("Unable to fetch products.");
+  try {
+    const response = await fetch(PRODUCT_ENDPOINT, {
+      next: { revalidate: 300 },
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to fetch products.");
+    }
+
+    const rawData = (await response.json()) as ProductApiModel[];
+    const normalized = rawData.map(normalizeProduct);
+
+    return applyProductQuery(normalized, query);
+  } catch (error) {
+    console.error("Product API unavailable, using fallback catalog.", error);
+    const normalizedFallback = fallbackProducts.map(normalizeProduct);
+    return applyProductQuery(normalizedFallback, query);
+  } finally {
+    clearTimeout(timer);
   }
-
-  const rawData = (await response.json()) as ProductApiModel[];
-  const normalized = rawData.map(normalizeProduct);
-
-  return applyProductQuery(normalized, query);
 }
 
 export function applyProductQuery(items: Product[], query: ProductQuery = {}): Product[] {
